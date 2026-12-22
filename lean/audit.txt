@@ -1,0 +1,99 @@
+sharpMatrixTheorem : SharpMatrixTheorem ℝ
+sharpMatrixTheorem : SharpMatrixTheorem ℂ
+sharpVectorTheorem : SharpVectorTheorem ℝ
+sharpVectorTheorem : SharpVectorTheorem ℂ
+sharpRealTheorem : SharpRealTheorem
+projectionTheorem : ProjectionTheorem ℝ
+projectionTheorem : ProjectionTheorem ℂ
+def FrameTransition.criticalExponent : ℝ :=
+Real.log 3 / Real.log 2
+def FrameTransition.offEnergy : {𝕜 : Type} → [RCLike 𝕜] → {N : ℕ} → ℝ → Matrix (Fin N) (Fin N) 𝕜 → ℝ :=
+fun {𝕜} [RCLike 𝕜] {N} p G => ∑ i, ∑ j ∈ Finset.univ.erase i, ‖G i j‖ ^ p
+def FrameTransition.gramMatrix : (𝕜 : Type) →
+  [RCLike 𝕜] → {d N : ℕ} → (Fin N → EuclideanSpace 𝕜 (Fin d)) → Matrix (Fin N) (Fin N) 𝕜 :=
+fun 𝕜 [RCLike 𝕜] {d N} v i j => inner 𝕜 (v i) (v j)
+def FrameTransition.IsSimplexUnion : {𝕜 : Type} → [RCLike 𝕜] → {N : ℕ} → ℕ → ℕ → Matrix (Fin N) (Fin N) 𝕜 → Prop :=
+fun {𝕜} [RCLike 𝕜] {N} s m G =>
+  ∃ f c,
+    (∀ (i : Fin N), ‖c i‖ = 1) ∧
+      (∀ (a : Fin N), {i | f i = a}.card ≤ s) ∧
+        {a | 2 ≤ {i | f i = a}.card}.card = m ∧
+          ∀ (i j : Fin N),
+            i ≠ j → G i j = if f i = f j then star (c i) * c j * (-1 / (↑{l | f l = f i}.card - 1)) else 0
+def FrameEnergy.IsRepeatedBasis : {d N : ℕ} → ℕ → (Fin N → EuclideanSpace ℝ (Fin d)) → Prop :=
+fun {d N} k v =>
+  ∃ b f,
+    (∀ (i : Fin N), v i = b (f i) ∨ v i = -b (f i)) ∧ ∀ (a : Fin d), {i | f i = a}.card = k ∨ {i | f i = a}.card = k + 1
+def FrameEnergy.IsRepeatedBasisOver : (𝕜 : Type) →
+  [RCLike 𝕜] → {d N : ℕ} → ℕ → (Fin N → EuclideanSpace 𝕜 (Fin d)) → Prop :=
+fun 𝕜 [RCLike 𝕜] {d N} k v =>
+  ∃ b f c,
+    (∀ (i : Fin N), ‖c i‖ = 1 ∧ v i = c i • b (f i)) ∧
+      ∀ (a : Fin d), {i | f i = a}.card = k ∨ {i | f i = a}.card = k + 1
+def FrameTransition.SharpMatrixTheorem : (𝕜 : Type) → [RCLike 𝕜] → Prop :=
+fun 𝕜 [RCLike 𝕜] =>
+  ∀ (d N : ℕ),
+    d ≤ N →
+      ∀ (p : ℝ),
+        0 < p →
+          p ≤ criticalExponent →
+            ∀ (G : Matrix (Fin N) (Fin N) 𝕜),
+              (∀ (i : Fin N), G i i = 1) →
+                (p < 1 → ∀ (i j : Fin N), ‖G i j‖ ≤ 1) →
+                  G.rank ≤ d →
+                    2 * (↑N - ↑d) ≤ offEnergy p G ∧
+                      (p < criticalExponent → (offEnergy p G = 2 * (↑N - ↑d) ↔ IsSimplexUnion 2 (N - d) G)) ∧
+                        (p = criticalExponent → (offEnergy p G = 2 * (↑N - ↑d) ↔ IsSimplexUnion 3 (N - d) G))
+def FrameTransition.SharpVectorTheorem : (𝕜 : Type) → [RCLike 𝕜] → Prop :=
+fun 𝕜 [RCLike 𝕜] =>
+  ∀ (d N : ℕ),
+    d ≤ N →
+      (∀ (p : ℝ),
+          0 < p →
+            p ≤ criticalExponent →
+              ∀ (v : Fin N → EuclideanSpace 𝕜 (Fin d)),
+                (∀ (i : Fin N), ‖v i‖ = 1) →
+                  2 * (↑N - ↑d) ≤ offEnergy p (gramMatrix 𝕜 v) ∧
+                    (p < criticalExponent →
+                        (offEnergy p (gramMatrix 𝕜 v) = 2 * (↑N - ↑d) ↔ IsRepeatedBasisOver 𝕜 1 v)) ∧
+                      (p = criticalExponent →
+                        (offEnergy p (gramMatrix 𝕜 v) = 2 * (↑N - ↑d) ↔ IsSimplexUnion 3 (N - d) (gramMatrix 𝕜 v)))) ∧
+        (N ≤ 2 * d →
+            ∃ v, (∀ (i : Fin N), ‖v i‖ = 1) ∧ ∀ (p : ℝ), 0 < p → offEnergy p (gramMatrix 𝕜 v) = 2 * (↑N - ↑d)) ∧
+          (d < N →
+            N < 2 * d →
+              ∃ v,
+                (∀ (i : Fin N), ‖v i‖ = 1) ∧
+                  ∀ (p : ℝ), criticalExponent < p → offEnergy p (gramMatrix 𝕜 v) < 2 * (↑N - ↑d))
+def FrameTransition.SharpRealTheorem : Prop :=
+∀ (d N : ℕ),
+  d ≤ N →
+    ∀ (p : ℝ),
+      0 < p →
+        p ≤ criticalExponent →
+          ∀ (v : Fin N → EuclideanSpace ℝ (Fin d)),
+            (∀ (i : Fin N), ‖v i‖ = 1) →
+              2 * (↑N - ↑d) ≤ ∑ i, ∑ j ∈ Finset.univ.erase i, |inner ℝ (v i) (v j)| ^ p ∧
+                (p < criticalExponent →
+                  (∑ i, ∑ j ∈ Finset.univ.erase i, |inner ℝ (v i) (v j)| ^ p = 2 * (↑N - ↑d) ↔ IsRepeatedBasis 1 v))
+def FrameTransition.projectionExponent : ℝ :=
+criticalExponent / (criticalExponent - 1)
+def FrameTransition.IsBlockProjection : {𝕜 : Type} → [RCLike 𝕜] → {N : ℕ} → Matrix (Fin N) (Fin N) 𝕜 → Prop :=
+fun {𝕜} [RCLike 𝕜] {N} Q =>
+  ∃ f c,
+    (∀ (i : Fin N), ‖c i‖ = 1) ∧
+      (∀ (a : Fin N), {i | f i = a}.card ≤ 3) ∧
+        ∀ (i j : Fin N),
+          Q i j = if f i = f j ∧ 2 ≤ {l | f l = f i}.card then star (c i) * c j * (1 / ↑{l | f l = f i}.card) else 0
+def FrameTransition.ProjectionTheorem : (𝕜 : Type) → [RCLike 𝕜] → Prop :=
+fun 𝕜 [RCLike 𝕜] =>
+  ∀ (N : ℕ) (Q : Matrix (Fin N) (Fin N) 𝕜),
+    Q.IsHermitian →
+      Q * Q = Q →
+        ∑ i, ∑ j ∈ Finset.univ.erase i, ‖Q i j‖ ^ projectionExponent ≤ 2 ^ (1 - projectionExponent) * ↑Q.rank ∧
+          (∑ i, ∑ j ∈ Finset.univ.erase i, ‖Q i j‖ ^ projectionExponent = 2 ^ (1 - projectionExponent) * ↑Q.rank ↔
+            IsBlockProjection Q)
+'FrameTransition.sharpMatrixTheorem' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FrameTransition.sharpVectorTheorem' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FrameTransition.sharpRealTheorem' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FrameTransition.projectionTheorem' depends on axioms: [propext, Classical.choice, Quot.sound]

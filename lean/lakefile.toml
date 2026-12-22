@@ -1,0 +1,19 @@
+name = "FrameTransition"
+version = "1.0.0"
+defaultTargets = ["FrameTransition"]
+
+[leanOptions]
+relaxedAutoImplicit = false
+maxSynthPendingDepth = 3
+
+[[require]]
+name = "mathlib"
+scope = "leanprover-community"
+rev = "v4.37.0-rc2"
+
+[[lean_lib]]
+name = "FrameTransition"
+
+# Copied without changes from the proof of the first theorem on frame energies.
+[[lean_lib]]
+name = "FrameEnergy"

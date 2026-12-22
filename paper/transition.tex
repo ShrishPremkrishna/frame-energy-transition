@@ -1,0 +1,282 @@
+\documentclass[11pt]{amsart}
+\usepackage[letterpaper,hmargin=1.05in,vmargin=.8in]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage{lmodern,amssymb,tikz}
+\usepackage[expansion=false]{microtype}
+\usepackage[hidelinks]{hyperref}
+\hypersetup{pdftitle={The first transition of the p-frame energy},pdfauthor={Shrish Premkrishna}}
+\ifdefined\pdftrailerid\pdftrailerid{}\fi
+
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+
+\newcommand{\R}{\mathbb R}
+\newcommand{\C}{\mathbb C}
+\newcommand{\ip}[2]{\langle #1,#2\rangle}
+\newcommand{\abs}[1]{|#1|}
+\newcommand{\norm}[1]{\|#1\|}
+\DeclareMathOperator{\rank}{rank}
+\renewcommand{\labelenumi}{(\roman{enumi})}
+
+\title{The first transition of the $p$-frame energy}
+\author{Shrish Premkrishna}
+\date{December 22, 2026}
+\subjclass[2020]{Primary 52C35; Secondary 42C15, 15A45, 51K99}
+\keywords{Frame potential, $p$-frame energy, orthonormal basis, orthogonal projection, energy minimization}
+\thanks{Licensed under \href{https://creativecommons.org/licenses/by/4.0/}{Creative Commons Attribution 4.0 International}.}
+
+\begin{document}
+\begin{abstract}
+Let $d<N<2d$. We consider $N$ unit vectors in $\R^d$ or $\C^d$ for which $\sum_{i\ne j}\abs{\ip{x_i}{x_j}}^p$ is as small as possible. We show that an orthonormal basis with $N-d$ of its vectors repeated is optimal if and only if $p\le\log3/\log2$, for all $d$ and~$N$, and we find all minimizers for these~$p$. This is the first case of a conjecture of Park and of Glazyrin and Park.
+The proof rests on a sharp inequality for the entries of an orthogonal projection $Q$ of rank $r$, namely $\sum_{i\ne j}\abs{Q_{ij}}^q\le2^{1-q}r$ for $q\ge\log3/\log\frac32$. The theorem on vectors, and the inequality for the critical exponent $q=\log3/\log\frac32$, have been formally verified in Lean.
+\end{abstract}
+\maketitle
+
+\section{Introduction}
+
+For unit vectors $x_1,\dots,x_N$ in $\R^d$ or $\C^d$ and $p>0$ let
+\[
+ E_p(x_1,\dots,x_N)=\sum_{i\ne j}\abs{\ip{x_i}{x_j}}^p
+\]
+be their \emph{$p$-frame energy}, where the sum is over all ordered pairs. If $N\le d$, then the minimum is $0$, for orthonormal vectors. Let $N=d+m$ with $1\le m<d$. Take an orthonormal basis and use $m$ of its vectors twice. We call this a \emph{repeated basis}. Its energy is $2m$ for every~$p$.
+
+There is a competitor. Instead of a basis of a plane with one vector repeated, take three unit vectors in the plane at equal angles, see Figure~\ref{fig:two}. Their inner products are $-\frac12$, and so their energy is $6\cdot2^{-p}$ in place of~$2$. This is an improvement if and only if $2^p>3$, that is, for
+\[
+ p>p_*:=\frac{\log3}{\log2}=1.5849\dots .
+\]
+So a repeated basis is not optimal for $p>p_*$. We show that it is optimal up to this point, whatever $d$ and $m$ are.
+
+\begin{figure}[ht]
+\centering
+\begin{tikzpicture}[>=latex,line width=.7pt]
+ \begin{scope}
+  \draw[gray!60,line width=.3pt] (0,0) circle[radius=1];
+  \draw[->] (0,0)--(0,1); \draw[->] (0,.04)--(1,.04); \draw[->] (0,-.04)--(1,-.04);
+  \node[font=\footnotesize] at (0,-1.4) {energy $2$};
+ \end{scope}
+ \begin{scope}[xshift=5cm]
+  \draw[gray!60,line width=.3pt] (0,0) circle[radius=1];
+  \foreach \a in {90,210,330} \draw[->] (0,0)--(\a:1);
+  \node[font=\footnotesize] at (0,-1.4) {energy $6\cdot2^{-p}$};
+ \end{scope}
+\end{tikzpicture}
+\caption{Three unit vectors in the plane: a repeated basis and an equilateral triangle. The energies are equal for $p=\log3/\log2$.}
+\label{fig:two}
+\end{figure}
+
+\begin{theorem}\label{thm:main}
+Let $N\ge d\ge1$ and let $x_1,\dots,x_N$ be unit vectors in $\R^d$ or $\C^d$.
+\begin{enumerate}
+\item If $0<p\le p_*$, then $E_p(x_1,\dots,x_N)\ge2(N-d)$.
+\item If $0<p<p_*$, then equality holds if and only if, up to factors of absolute value one, the vectors are those of an orthonormal basis, each taken once or twice.
+\item For $p=p_*$ equality holds if and only if, up to factors of absolute value one, the vectors form an orthogonal union of $N-d$ sets, each of which is a pair of equal vectors or an equilateral triangle in a plane, and of single vectors.
+\item If $d<N<2d$ and $p>p_*$, then some unit vectors in $\R^d$ have $E_p(x_1,\dots,x_N)<2(N-d)$.
+\end{enumerate}
+\end{theorem}
+
+Here an equilateral triangle consists of three unit vectors whose inner products are all $-\frac12$. Their sum is zero, and they span a real plane. For $N\le2d$ there are repeated bases, and the bound in (i) is attained. For $N=2d$ all vectors are repeated, and this is optimal for all $p<2$ by a theorem of Ehler and Okoudjou~\cite[Theorem~3.5]{EO}. This is why $N=2d$ is excluded in~(iv). For $N>2d$ the bound still holds, but not with equality.
+
+Park~\cite[Conjecture~III.1]{Park}, and then Glazyrin and Park~\cite[Conjecture~5.1]{GP}, conjectured that for all $N=kd+m$ with $k\ge1$ and $1\le m<d$, an orthonormal basis that is repeated as evenly as possible minimizes the energy exactly up to a certain exponent $p_0(k)$, which does not depend on $d$ and~$m$. Theorem~\ref{thm:main} proves this for $k=1$, with $p_0(1)=\log3/\log2$. For $k\ge2$ the exact exponent is not known. In~\cite{P1} we showed that evenly repeated bases are optimal for $p\le\frac{2k}{k+1}$.
+
+\subsection*{Projections}
+Glazyrin and Park study the energy through the kernel of the Gram matrix, an idea of Bukh and Cox~\cite{BC}. We do the same. The projection onto the kernel satisfies the following inequality.
+
+\begin{theorem}\label{thm:projection}
+Let $q\ge q_*:=\log3/\log\frac32=2.7095\dots$, and let $Q$ be an orthogonal projection of rank $r$ in $\R^N$ or~$\C^N$. Then
+\begin{equation}\label{eq:projection}
+ \sum_{i\ne j}\abs{Q_{ij}}^q\le2^{1-q}r .
+\end{equation}
+Equality holds if and only if, after a permutation of the coordinates and conjugation by a diagonal unitary matrix, $Q$ is the direct sum of a zero matrix and of $r$ blocks
+\[
+ \frac12\begin{pmatrix}1&1\\1&1\end{pmatrix}\qquad\text{or, if $q=q_*$, also}\qquad\frac13\begin{pmatrix}1&1&1\\1&1&1\\1&1&1\end{pmatrix}.
+\]
+\end{theorem}
+
+The number $q_*$ is the best possible one if $N\ge3$. For $q<q_*$ the second block, together with zeros, violates~\eqref{eq:projection}, because $6\cdot3^{-q}>2^{1-q}$. If $r>\frac N2$, then \eqref{eq:projection} is strict. It is better to apply it to the projection $1-Q$ of rank $N-r$, whose entries off the diagonal are $-Q_{ij}$. We have $\frac1{p_*}+\frac1{q_*}=1$, and Theorem~\ref{thm:main} follows from Theorem~\ref{thm:projection} by H\"older's inequality. This step is due to Glazyrin~\cite[Section~5.1]{Glazyrin}, for kernels of any dimension and for matrices as in Theorem~\ref{thm:matrix}. Glazyrin attributes it essentially to Bukh and Cox.
+
+\subsection*{What was known}
+For three vectors in the plane Ehler and Okoudjou~\cite[Corollary~3.7]{EO} found the minimizers for all $p$. The exponent $\log3/\log2$ and the two configurations in Figure~\ref{fig:two} already appear there.
+
+For $m=N-d$ and $1\le m<d$, Glazyrin and Park~\cite{GP} and Park~\cite{Park} proved that repeated bases are optimal for $p\le2\log\frac{2m+1}{2m}/\log\frac{m+1}m$, also for matrices as in Theorem~\ref{thm:matrix} below. This bound for $p$ is $1.16\dots$ for $m=1$ and tends to $1$ as $m\to\infty$.
+For $m=1$ Xu and Xu~\cite{XX} found all minimizers for all $0<p<2$, as conjectured by Chen, Gonzales, Goodman, Kang and Okoudjou~\cite{CGGKO}. In particular Theorem~\ref{thm:main} is due to them in this case. Their proof contains the inequality~\eqref{eq:projection} for projections of rank one, in the form of an inequality for probability vectors, and also the corresponding sharp inequalities for smaller~$q$. New here is the inequality~\eqref{eq:projection} for projections of higher rank, and with it all $m\ge2$. For $m=1$ Xu and Xu have all transitions, while for $m\ge2$ we have only the first one.
+
+In the plane, Ben-Av, Chen, Goldberger, Kang and Okoudjou~\cite{BCGKO} proved for all odd $N$ that evenly repeated bases are optimal for $p\le\log3/\log2$. For all $N$ and $p\le1.3$ this was known from~\cite{GP}. For five vectors in dimension three and larger $p$ there is work of Riley and Okoudjou~\cite{RO}, which we know only from its abstract. For all $N$, but only for sufficiently small $p$ depending on $N$ and $d$, the optimality of evenly repeated bases can be deduced from work of Lim and McCann~\cite{LM1,LM}, and the GitHub user mxym~\cite{mxym} proved it for real vectors with an explicit bound for~$p$. For more on the history of the problem we refer to~\cite{P1}.
+
+For $1\le q\le2$ one can also ask for the largest possible value of $\sum_{i\ne j}\abs{Q_{ij}}^q$. Then other projections are extremal, for instance those that belong to equiangular tight frames. See Glazyrin~\cite{Glazyrin}, and Cahill and Casazza~\cite{CC} for $q=1$.
+
+\section{An inequality for probability vectors}\label{sec:simplex}
+
+We use the constants
+\[
+ a=q_*-2,\qquad c=2^{1-q_*}=2^{-1-a},\qquad z=\frac a{2(1+a)} .
+\]
+By definition $(\frac32)^{1+a}=2$, and hence also $c=2\cdot3^{-1-a}$. We have
+\begin{equation}\label{eq:numbers}
+ 0.705<a<0.71,\qquad 0.206<z<0.208,\qquad c<\tfrac13 .
+\end{equation}
+The bounds for $a$ follow from $3^{341}<2^{541}$ and $3^{171}>2^{271}$, and the others follow from these. For $x\in[0,1]$ let
+\[
+ g(x)=(x-\tfrac12)x^a,\qquad h(x)=g(\max(x,z)),\qquad F(x)=x\bigl(\tfrac12x^a-h(x)\bigr),\qquad f(x)=x^{1+a}(1-x).
+\]
+The derivative of $g$ is $x^{a-1}((1+a)x-\frac a2)$. So $g$ decreases on $[0,z]$ and increases on $[z,1]$. Hence $h$ is nondecreasing, and $h\le g$. It follows that $F(x)\ge x(\frac12x^a-g(x))=f(x)$, with equality for $x\ge z$.
+
+For the rank one projection with entries $\sqrt{u_iu_j}$ the left side of~\eqref{eq:projection} with $q=q_*$ is at most $\sum_jf(u_j)$, by the inequality $2\sqrt{st}\le s+t$. For higher rank we shall need the larger function $F$. The next lemma says that it has the same maximum on the simplex.
+
+\begin{lemma}\label{lem:simplex}
+Let $u_1,\dots,u_n\ge0$ with $u_1+\dots+u_n=1$. Then $\sum_jF(u_j)\le c$. Equality holds if and only if the nonzero $u_j$ are $\frac12,\frac12$ or $\frac13,\frac13,\frac13$.
+\end{lemma}
+
+\begin{proof}
+Let $\varrho(x)=x^a(1-x)=f(x)/x$. This function increases on $[0,2z]$ and decreases on $[2z,1]$, and $\frac13<2z<\frac12$. Moreover,
+\[
+ \varrho(\tfrac12)=2^{-1-a}=c,\qquad\varrho(\tfrac13)=2\cdot3^{-1-a}=c .
+\]
+So $\varrho<c$ outside $[\frac13,\frac12]$. The two vectors in the lemma give the value $c$, since their entries are larger than~$z$.
+
+Let $u$ be a point where $\sum F(u_j)$ is maximal, and omit all $u_j$ that are zero.
+
+\emph{At most one $u_j$ is $\le z$.} On $[0,z]$ the function $F(x)=\frac12x^{1+a}-g(z)x$ is strictly convex. At $z$ it is differentiable, since $g'(z)=0$, and for $x\ge z$ we have
+\begin{equation}\label{eq:second}
+ F''(x)=f''(x)=(1+a)x^{a-1}\bigl(a-(2+a)x\bigr).
+\end{equation}
+This is positive at $z$. So $F$ is strictly convex on an interval $[0,z']$ with $z'>z$. If two of the $u_j$ were in $(0,z]$, we could increase the larger one and decrease the other one by the same small amount, and $\sum F(u_j)$ would become larger.
+
+\emph{All $u_j>z$ are equal.} Suppose that $x<y$ are two of them. By varying $x$ and $y$ with fixed sum we see that $f'(x)=f'(y)$ and $f''(x)+f''(y)\le0$. But $f''$ is strictly convex on $(0,1)$ by~\eqref{eq:second}, since $0<a<1$. Therefore
+\[
+ 0=\frac{f'(y)-f'(x)}{y-x}=\frac1{y-x}\int_x^yf''(s)\,ds<\frac{f''(x)+f''(y)}2\le0,
+\]
+a contradiction.
+
+\emph{Conclusion.} If all $u_j$ are larger than $z$, then they are equal to $\frac1n$, and the sum is $\varrho(\frac1n)\le c$, with equality only for $n\in\{2,3\}$. It remains to show that the sum is less than $c$ if there is one $u_j=v\in(0,z]$. The others are equal to $\frac{1-v}n$ for some $n\ge1$. First,
+\[
+ \frac{F(v)}v=\frac{v^a}2-g(z)\le\frac{z^a}2-g(z)=\varrho(z)<c .
+\]
+If $n\ne2$, then $\frac{1-v}n$ is not in $[\frac13,\frac12]$, so that $F(\frac{1-v}n)<c\,\frac{1-v}n$, and the claim follows.
+
+Let $n=2$. As $(1-v)^a\le1-av$, the contribution of the two equal entries is
+\[
+ 2f\bigl(\tfrac{1-v}2\bigr)=c(1-v)^a(1-v^2)\le c(1-av)(1-v^2)\le c-cv\bigl(a+(1-az)v\bigr).
+\]
+So it suffices to show that
+\begin{equation}\label{eq:last}
+ \frac{v^a}2-g(z)<c\bigl(a+(1-az)v\bigr)\qquad\text{for }0<v\le z .
+\end{equation}
+The derivative of the left side is $\frac a2v^{a-1}>\frac a2>\frac13>c$, and that of the right side is less than~$c$. So we only have to consider $v=z$, where the left side is $\varrho(z)=z^a(1-z)$. Using $(\frac13)^a=\frac32c$ and again the concavity of $x^a$ we get
+\[
+ z^a=(3z)^a\,\tfrac32c\le\bigl(1-a(1-3z)\bigr)\tfrac32c .
+\]
+By~\eqref{eq:numbers} we have $1-a(1-3z)<1-0.705\cdot0.376<0.735$ and $1-z<0.794$. So $\varrho(z)<0.876\,c$. On the other hand, $a+(1-az)z>0.705+0.852\cdot0.206>0.880$. This proves~\eqref{eq:last}.
+\end{proof}
+
+\section{Projections}\label{sec:projections}
+
+\begin{proof}[Proof of Theorem~\ref{thm:projection}]
+Let $x_i=Q_{ii}$. Since $Q=Q^*=Q^2$, we have $x_i=\sum_j\abs{Q_{ij}}^2=\norm{Qe_i}^2$ and $\abs{Q_{ij}}^2=\abs{\ip{Qe_i}{Qe_j}}^2\le x_ix_j$. If $x_i=0$, then the $i$-th row and column are zero, and we can omit them. So let all $x_i$ be positive, and put
+\[
+ u_{ij}=\frac{\abs{Q_{ij}}^2}{x_i} .
+\]
+Every row of this matrix is a probability vector, its diagonal entries are $u_{ii}=x_i$, and
+\[
+ x_iu_{ij}=x_ju_{ji},\qquad u_{ij}\le x_j .
+\]
+
+First let $q=q_*=2+a$. The idea is to use the symmetry of $x_iu_{ij}$ in order to move something from one row to another. We have $\sum_{i\ne j}x_iu_{ij}(h(x_i)-h(x_j))=0$, because the terms for $(i,j)$ and $(j,i)$ cancel. Hence
+\begin{align*}
+ \sum_{i\ne j}\abs{Q_{ij}}^{2+a}&=\sum_{i\ne j}x_iu_{ij}\bigl((x_iu_{ij})^{a/2}+h(x_i)-h(x_j)\bigr)\\
+ &\le\sum_ix_i\sum_{j\ne i}u_{ij}\bigl(\tfrac12x_i^a+h(x_i)+\tfrac12u_{ij}^a-h(u_{ij})\bigr)\\
+ &=\sum_ix_i\Bigl((1-x_i)\bigl(\tfrac12x_i^a+h(x_i)\bigr)+\sum_{j\ne i}F(u_{ij})\Bigr).
+\end{align*}
+For the inequality we have used that $h$ is nondecreasing and $u_{ij}\le x_j$. As $h\le g$, we have
+\[
+ (1-x_i)\bigl(\tfrac12x_i^a+h(x_i)\bigr)\le(1-x_i)\bigl(\tfrac12x_i^a+g(x_i)\bigr)=f(x_i)\le F(x_i)=F(u_{ii}).
+\]
+So the whole sum is at most $\sum_ix_i\sum_jF(u_{ij})\le c\sum_ix_i=cr=2^{1-q}r$ by Lemma~\ref{lem:simplex}.
+
+Suppose that equality holds. By Lemma~\ref{lem:simplex} the nonzero entries of the $i$-th row of $(u_{ij})$ are $s$ numbers $\frac1s$ with $s\in\{2,3\}$, and one of them is $u_{ii}=x_i$. If $Q_{ij}\ne0$, then $\abs{Q_{ij}}^2=x_iu_{ij}=x_i^2$, and by symmetry also $\abs{Q_{ij}}=x_j$. So $x_i=x_j$ and $\abs{\ip{Qe_i}{Qe_j}}=\norm{Qe_i}\norm{Qe_j}$, and the vectors $Qe_i$ and $Qe_j$ are parallel. It follows that $Q_{ij}\ne0$ is an equivalence relation,
+whose classes have two or three elements. On each class $Q$ is a projection of rank one with entries of absolute value~$\frac1s$. After conjugation by a diagonal unitary matrix all its entries are $\frac1s$. Since the trace is $r$, there are $r$ classes. Conversely, these projections satisfy~\eqref{eq:projection} with equality.
+
+Now let $q>q_*$. For $i\ne j$ we have $\abs{Q_{ij}}^2\le x_i-x_i^2\le\frac14$. So $\abs{Q_{ij}}^q\le2^{q_*-q}\abs{Q_{ij}}^{q_*}$, with equality only if $\abs{Q_{ij}}\in\{0,\frac12\}$. Thus~\eqref{eq:projection} follows from the case $q=q_*$, and blocks of size three do not occur in the case of equality.
+\end{proof}
+
+If $Q$ has rank one, then $Q_{ij}=y_i\bar y_j$ with $\sum\abs{y_i}^2=1$, all rows of $(u_{ij})$ are equal to $(\abs{y_j}^2)$, and nothing has to be moved. Only the inequality $2\sqrt{st}\le s+t$ and the lemma remain. This is the case treated by Xu and Xu.
+
+\section{Vectors}\label{sec:vectors}
+
+\begin{proof}[Proof of Theorem~\ref{thm:main}]
+\emph{The critical exponent.} Let $G=(\ip{x_j}{x_i})_{ij}$ be the Gram matrix of the vectors. Its rank is at most~$d$. Let $Q$ be the orthogonal projection onto its kernel, and let $r=N-\rank G\ge N-d$ be the rank of~$Q$. If $r=0$, then $N=d$, and the bound and the cases of equality are clear. So let $r>0$. From $QG=0$ and $G_{ii}=1$ we get
+\[
+ Q_{ii}=-\sum_{j\ne i}Q_{ij}G_{ji} .
+\]
+As in~\cite[Section~5.1]{Glazyrin}, add this for all $i$ and use H\"older's inequality with the exponents $q_*$ and $p_*$. By Theorem~\ref{thm:projection},
+\begin{equation}\label{eq:hoelder}
+ r\le\sum_{i\ne j}\abs{Q_{ij}}\abs{G_{ji}}\le\bigl(2^{1-q_*}r\bigr)^{1/q_*}E_{p_*}(x_1,\dots,x_N)^{1/p_*} .
+\end{equation}
+Since $\frac1{p_*}+\frac1{q_*}=1$, this gives $E_{p_*}(x_1,\dots,x_N)\ge2r\ge2(N-d)$.
+
+\emph{Equality at the critical exponent.} If equality holds, then $r=N-d$, and there is equality in Theorem~\ref{thm:projection}. So after a permutation of the vectors and after multiplying them by suitable factors of absolute value one, $Q$ consists of zeros and of $r$ blocks of size two or three with equal entries. For every block $B$ the vector with entries $1$ on $B$ and $0$ elsewhere is in the kernel of $G$, and hence $\sum_{i\in B}x_i=0$. If $B$ has two elements, the two vectors are opposite, and they contribute $2$ to the energy.
+If $B$ has three elements $i,j,k$, then taking the inner product with $x_i$ gives $1+\ip{x_i}{x_j}+\ip{x_i}{x_k}=0$. The function $\abs t^{p_*}$ is strictly convex on~$\C$, and so $\abs{\ip{x_i}{x_j}}^{p_*}+\abs{\ip{x_i}{x_k}}^{p_*}\ge2\cdot2^{-p_*}=\frac23$, with equality only if both inner products are $-\frac12$. So the three vectors contribute at least $2$, with equality only for an equilateral triangle.
+All blocks together contribute at least $2r=2(N-d)$. This is the whole energy. Therefore all blocks of size three are equilateral triangles, and all inner products outside the blocks are zero. Thus the vectors are as in~(iii). Conversely, all such sets of vectors have the energy $2(N-d)$.
+
+\emph{Smaller exponents.} Let $0<p<p_*$. All inner products have absolute value at most~$1$, and hence $E_p(x_1,\dots,x_N)$ is at least $E_{p_*}(x_1,\dots,x_N)\ge2(N-d)$. If equality holds, then all inner products have absolute value $0$ or $1$, and the vectors are as in~(iii). So there are no triangles. The $N-d$ pairs and the $N-2(N-d)$ single vectors span spaces of dimension one that are orthogonal to each other. There are $d$ of them, and we obtain an orthonormal basis in which each vector is taken once or twice. The converse is clear.
+
+\emph{Larger exponents.} Let $m=N-d$ with $1\le m<d$. Take an equilateral triangle in a plane, and in the orthogonal complement of dimension $d-2$ an orthonormal basis with $m-1\le d-2$ of its vectors repeated. These are $3+(d-2)+(m-1)=N$ vectors, and their energy is $6\cdot2^{-p}+2(m-1)<2m$ for $p>p_*$.
+\end{proof}
+
+\subsection*{Matrices}
+Glazyrin and Park state their results for matrices that need not be Gram matrices. The proof above also gives this. For $p=1$ the theorem is due to them, see also~\cite[Section~5]{Glazyrin}.
+
+\begin{theorem}\label{thm:matrix}
+Let $N\ge d$, and let $A$ be a real or complex $N\times N$ matrix of rank at most $d$ with $A_{ii}=1$ for all~$i$. Let $0<p\le p_*$, and if $p<1$, suppose that $\abs{A_{ij}}\le1$ for all $i,j$. Then
+\[
+ \sum_{i\ne j}\abs{A_{ij}}^p\ge2(N-d) .
+\]
+Equality holds if and only if $A$ is the Gram matrix of vectors as in Theorem~\ref{thm:main}, namely those in~\textup{(ii)} if $p<p_*$ and those in~\textup{(iii)} if $p=p_*$.
+\end{theorem}
+
+We do not know whether the condition $\abs{A_{ij}}\le1$ is needed for $p<1$.
+
+\begin{proof}
+Let $Q$ be the orthogonal projection onto the complement of the column space of~$A$. Then $QA=0$, and $Q$ has rank $r\ge N-d$. For $1<p\le p_*$ let $\frac1p+\frac1q=1$. Then $q\ge q_*$, and the bound follows as in~\eqref{eq:hoelder}. For $p=1$ use $\abs{Q_{ij}}\le\frac12$ for $i\ne j$ in place of H\"older's inequality. For $p<1$ the bound follows from the case $p=1$, since $\abs{A_{ij}}\le1$.
+
+Suppose that equality holds. Then $r=N-d$. If $p>1$, then $Q$ consists of zeros and of $r$ blocks as in Theorem~\ref{thm:projection}, after conjugating $A$ and $Q$ by a diagonal unitary matrix. If $p\le1$, then the same is true with blocks of size two. Indeed, then there is equality for $p=1$, and every $i$ with $Q_{ii}\ne0$ has some $j\ne i$ with $\abs{Q_{ij}}=\frac12$. Because of $\sum_{j\ne i}\abs{Q_{ij}}^2=Q_{ii}-Q_{ii}^2\le\frac14$ we get $Q_{ii}=\frac12$, and there is only one such~$j$.
+In each column $i$ of a block $B$ we have $\sum_{j\in B}A_{ji}=0$ and $A_{ii}=1$. So if $B$ has two elements, then the other entry is $-1$. If $B$ has three elements, then $p=p_*$, and the two other entries $\alpha,\beta$ satisfy $\alpha+\beta=-1$. As before, $\abs\alpha^p+\abs\beta^p\ge\frac23$, with equality only for $\alpha=\beta=-\frac12$. So every block contributes at least $2$, and all other entries off the diagonal are zero.
+\end{proof}
+
+\section{Formal verification}\label{sec:lean}
+
+Theorems~\ref{thm:main} and~\ref{thm:matrix}, and Theorem~\ref{thm:projection} for $q=q_*$, have been checked in Lean~4~\cite{Lean} with the library mathlib~\cite{mathlib}. The source is distributed with this paper. The statements are in the files \texttt{Statement.lean} and \texttt{ProjectionStatement.lean} in the folder \texttt{FrameTransition}. They contain no proofs and use a few definitions from the formalization of~\cite{P1}. The theorems are
+\begin{center}
+\begin{tabular}{ll}
+Theorem~\ref{thm:main}, for real or complex vectors & \texttt{sharpVectorTheorem}\\
+Theorem~\ref{thm:main}(i), (ii), for real vectors, written out & \texttt{sharpRealTheorem}\\
+Theorem~\ref{thm:projection} for $q=q_*$, with all cases of equality & \texttt{projectionTheorem}\\
+Theorem~\ref{thm:matrix} & \texttt{sharpMatrixTheorem}
+\end{tabular}
+\end{center}
+In the formal statement pairs and triangles are described together as regular simplices with two or three vertices. The proofs use the three standard axioms of Lean (\texttt{propext}, \texttt{Classical.choice} and \texttt{Quot.sound}), and no result from the literature is assumed.
+
+The case $q>q_*$ of Theorem~\ref{thm:projection}, which follows from the case $q=q_*$ in a few lines, is not formalized. The formal proof of Lemma~\ref{lem:simplex} is different from ours. It compares $F$ with a few linear functions, among them the tangents of $F$ at $\frac12$ and $\frac13$.
+
+\section*{Note on AI assistance}
+AI systems (OpenAI Codex and Anthropic Claude) found the proofs, wrote the Lean formalization, searched the literature and wrote this paper. No person has checked the arguments. The literature search, on 22 December 2026, was not exhaustive.
+
+\begin{thebibliography}{99}
+\bibitem{BCGKO} R. Ben-Av, X. Chen, A. Goldberger, S. Kang and K. A. Okoudjou, Phase transitions for the minimizers of the $p$-frame potentials in $\R^2$, \emph{SIAM J. Discrete Math.} 38 (2024), 2243--2259.
+\bibitem{BC} B. Bukh and C. Cox, Nearly orthogonal vectors and small antipodal spherical codes, \emph{Israel J. Math.} 238 (2020), 359--388.
+\bibitem{CC} J. Cahill and P. G. Casazza, Optimal Parseval frames: total coherence and total volume, \emph{Linear Multilinear Algebra} 71 (2023), 2067--2092, \href{https://arxiv.org/abs/1910.01733}{arXiv:1910.01733}.
+\bibitem{CGGKO} X. Chen, V. Gonzales, E. Goodman, S. Kang and K. A. Okoudjou, Universal optimal configurations for the $p$-frame potentials, \emph{Adv. Comput. Math.} 46 (2020), Paper No. 4, \href{https://arxiv.org/abs/1902.03505}{arXiv:1902.03505}.
+\bibitem{EO} M. Ehler and K. A. Okoudjou, Minimization of the probabilistic $p$-frame potential, \emph{J. Statist. Plann. Inference} 142 (2012), 645--659, \href{https://arxiv.org/abs/1101.0140}{arXiv:1101.0140}.
+\bibitem{Glazyrin} A. Glazyrin, Moments of isotropic measures and optimal projective codes, \href{https://arxiv.org/abs/1904.11159v2}{arXiv:1904.11159v2} (2020; first version 2019).
+\bibitem{GP} A. Glazyrin and J. Park, Repeated minimizers of $p$-frame energies, \emph{SIAM J. Discrete Math.} 34 (2020), 2411--2423, \href{https://arxiv.org/abs/1901.06096}{arXiv:1901.06096}.
+\bibitem{LM1} T. Lim and R. J. McCann, On Fejes T\'oth's conjectured maximizer for the sum of angles between lines, \emph{Appl. Math. Optim.} 84 (2021), 3217--3227, \href{https://arxiv.org/abs/2007.08698}{arXiv:2007.08698}.
+\bibitem{LM} T. Lim and R. J. McCann, Maximizing expected powers of the angle between pairs of points in projective space, \emph{Probab. Theory Related Fields} 184 (2022), 1197--1214, \href{https://arxiv.org/abs/2007.13052}{arXiv:2007.13052}.
+\bibitem{mathlib} The mathlib Community, The Lean mathematical library, in \emph{Proceedings of the 9th ACM SIGPLAN International Conference on Certified Programs and Proofs (CPP 2020)}, ACM, 2020, 367--381.
+\bibitem{Lean} L. de Moura and S. Ullrich, The Lean 4 theorem prover and programming language, in \emph{Automated Deduction -- CADE 28}, Lecture Notes in Comput. Sci. 12699, Springer, 2021, 625--635.
+\bibitem{mxym} mxym, \emph{Balanced repetitions minimize a shifted contact energy}, note of 18 November 2026 in the GitHub repository \emph{mxym/math}, \href{https://github.com/mxym/math/blob/a883a03d70/research/shifted-small-power-simplex-etf/PROOF.md}{research/shifted-small-power-simplex-etf}.
+\bibitem{Park} J. Park, Frame potentials and orthogonal vectors, \href{https://arxiv.org/abs/1902.09443}{arXiv:1902.09443} (2019).
+\bibitem{P1} S. Premkrishna, Repeated orthonormal bases minimize $p$-frame energies, preprint, December 2026. \url{https://github.com/ShrishPremkrishna/frame-energy-orthonormal-bases}.
+\bibitem{RO} D. Riley and K. A. Okoudjou, On the $(5,3)$-Grassmannian and the $p$-frame potentials, in \emph{2025 International Conference on Sampling Theory and Applications (SampTA)}, IEEE, 2025, \href{https://doi.org/10.1109/sampta64769.2025.11133535}{doi:10.1109/sampta64769.2025.11133535}.
+\bibitem{XX} Z. Xu and Z. Xu, The minimizers of the $p$-frame potential, \emph{Appl. Comput. Harmon. Anal.} 52 (2021), 366--379, \href{https://arxiv.org/abs/1907.10861}{arXiv:1907.10861}.
+\end{thebibliography}
+\end{document}
