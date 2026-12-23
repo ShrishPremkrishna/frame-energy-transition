@@ -28,8 +28,8 @@
 
 \begin{document}
 \begin{abstract}
-Let $d<N<2d$. We consider $N$ unit vectors in $\R^d$ or $\C^d$ for which $\sum_{i\ne j}\abs{\ip{x_i}{x_j}}^p$ is as small as possible. We show that an orthonormal basis with $N-d$ of its vectors repeated is optimal if and only if $p\le\log3/\log2$, for all $d$ and~$N$, and we find all minimizers for these~$p$. This is the first case of a conjecture of Park and of Glazyrin and Park.
-The proof rests on a sharp inequality for the entries of an orthogonal projection $Q$ of rank $r$, namely $\sum_{i\ne j}\abs{Q_{ij}}^q\le2^{1-q}r$ for $q\ge\log3/\log\frac32$. The theorem on vectors, and the inequality for the critical exponent $q=\log3/\log\frac32$, have been formally verified in Lean.
+Let $d<N<2d$. We consider $N$ unit vectors in $\R^d$ or $\C^d$ for which $\sum_{i\ne j}\abs{\ip{x_i}{x_j}}^p$ is as small as possible. We show that an orthonormal basis with $N-d$ of its vectors repeated is optimal if and only if $p\le\log3/\log2$, for all $d$ and~$N$, and we find all minimizers for these~$p$. This is the first case of a conjecture of Park and of Glazyrin and Park. It was first proved by Eriksson in a working paper of December~20, 2026, which we found only after this paper was public.
+The proof rests on a sharp inequality for the entries of an orthogonal projection $Q$ of rank $r$, namely $\sum_{i\ne j}\abs{Q_{ij}}^q\le2^{1-q}r$ for $q\ge\log3/\log\frac32$, which is also in Eriksson's paper. We give a proof, and what we add is a formal verification: the theorem on vectors, and the inequality for the critical exponent $q=\log3/\log\frac32$, have been formally verified in Lean.
 \end{abstract}
 \maketitle
 
@@ -45,7 +45,7 @@ There is a competitor. Instead of a basis of a plane with one vector repeated, t
 \[
  p>p_*:=\frac{\log3}{\log2}=1.5849\dots .
 \]
-So a repeated basis is not optimal for $p>p_*$. We show that it is optimal up to this point, whatever $d$ and $m$ are.
+So a repeated basis is not optimal for $p>p_*$. It is optimal up to this point, whatever $d$ and $m$ are. This was first proved by Eriksson~\cite{Eriksson}, who posted it on December~20, 2026, with all minimizers, also for matrices, and by a similar method. We found that paper only after the first version of this one was public. What we add is a formal proof.
 
 \begin{figure}[ht]
 \centering
@@ -65,7 +65,7 @@ So a repeated basis is not optimal for $p>p_*$. We show that it is optimal up to
 \label{fig:two}
 \end{figure}
 
-\begin{theorem}\label{thm:main}
+\begin{theorem}[Eriksson~\cite{Eriksson}]\label{thm:main}
 Let $N\ge d\ge1$ and let $x_1,\dots,x_N$ be unit vectors in $\R^d$ or $\C^d$.
 \begin{enumerate}
 \item If $0<p\le p_*$, then $E_p(x_1,\dots,x_N)\ge2(N-d)$.
@@ -77,12 +77,12 @@ Let $N\ge d\ge1$ and let $x_1,\dots,x_N$ be unit vectors in $\R^d$ or $\C^d$.
 
 Here an equilateral triangle consists of three unit vectors whose inner products are all $-\frac12$. Their sum is zero, and they span a real plane. For $N\le2d$ there are repeated bases, and the bound in (i) is attained. For $N=2d$ all vectors are repeated, and this is optimal for all $p<2$ by a theorem of Ehler and Okoudjou~\cite[Theorem~3.5]{EO}. This is why $N=2d$ is excluded in~(iv). For $N>2d$ the bound still holds, but not with equality.
 
-Park~\cite[Conjecture~III.1]{Park}, and then Glazyrin and Park~\cite[Conjecture~5.1]{GP}, conjectured that for all $N=kd+m$ with $k\ge1$ and $1\le m<d$, an orthonormal basis that is repeated as evenly as possible minimizes the energy exactly up to a certain exponent $p_0(k)$, which does not depend on $d$ and~$m$. Theorem~\ref{thm:main} proves this for $k=1$, with $p_0(1)=\log3/\log2$. For $k\ge2$ the exact exponent is not known. V\'azquez Velasco~\cite{VV} proved that evenly repeated bases are optimal for $p\le\frac{2k}{k+1}$, and that $2-p_0$ has order $\frac1k$. A formal proof of the first statement is in~\cite{P1}, where we did not know~\cite{VV} at first.
+Park~\cite[Conjecture~III.1]{Park}, and then Glazyrin and Park~\cite[Conjecture~5.1]{GP}, conjectured that for all $N=kd+m$ with $k\ge1$ and $1\le m<d$, an orthonormal basis that is repeated as evenly as possible minimizes the energy exactly up to a certain exponent $p_0(k)$, which does not depend on $d$ and~$m$. Theorem~\ref{thm:main} is the case $k=1$, with $p_0(1)=\log3/\log2$. For $k\ge2$ the exact exponent is not known. Eriksson~\cite{Eriksson} proved that it is $2-\frac1{2k\log2}+O(k^{-5/4})$, uniformly in $d$ and~$m$. V\'azquez Velasco~\cite{VV} proved that evenly repeated bases are optimal for $p\le\frac{2k}{k+1}$, and that $2-p_0$ has order $\frac1k$. A formal proof of the first statement is in~\cite{P1}, where we did not know~\cite{VV} at first.
 
 \subsection*{Projections}
 Glazyrin and Park study the energy through the kernel of the Gram matrix, an idea of Bukh and Cox~\cite{BC}. We do the same. The projection onto the kernel satisfies the following inequality.
 
-\begin{theorem}\label{thm:projection}
+\begin{theorem}[Eriksson~\cite{Eriksson}]\label{thm:projection}
 Let $q\ge q_*:=\log3/\log\frac32=2.7095\dots$, and let $Q$ be an orthogonal projection of rank $r$ in $\R^N$ or~$\C^N$. Then
 \begin{equation}\label{eq:projection}
  \sum_{i\ne j}\abs{Q_{ij}}^q\le2^{1-q}r .
@@ -93,13 +93,13 @@ Equality holds if and only if, after a permutation of the coordinates and conjug
 \]
 \end{theorem}
 
-The number $q_*$ is the best possible one if $N\ge3$. For $q<q_*$ the second block, together with zeros, violates~\eqref{eq:projection}, because $6\cdot3^{-q}>2^{1-q}$. If $r>\frac N2$, then \eqref{eq:projection} is strict. It is better to apply it to the projection $1-Q$ of rank $N-r$, whose entries off the diagonal are $-Q_{ij}$. We have $\frac1{p_*}+\frac1{q_*}=1$, and Theorem~\ref{thm:main} follows from Theorem~\ref{thm:projection} by H\"older's inequality. This step is due to Glazyrin~\cite[Section~5.1]{Glazyrin}, for kernels of any dimension and for matrices as in Theorem~\ref{thm:matrix}. Glazyrin attributes it essentially to Bukh and Cox.
+Eriksson also has the sharp constant in place of $2^{1-q}$ for every $q>2$, with the cases of equality. For the constant $2^{1-q}$ the number $q_*$ is the best possible one if $N\ge3$. For $q<q_*$ the second block, together with zeros, violates~\eqref{eq:projection}, because $6\cdot3^{-q}>2^{1-q}$. If $r>\frac N2$, then \eqref{eq:projection} is strict. It is better to apply it to the projection $1-Q$ of rank $N-r$, whose entries off the diagonal are $-Q_{ij}$. We have $\frac1{p_*}+\frac1{q_*}=1$, and Theorem~\ref{thm:main} follows from Theorem~\ref{thm:projection} by H\"older's inequality. This step is due to Glazyrin~\cite[Section~5.1]{Glazyrin}, for kernels of any dimension and for matrices as in Theorem~\ref{thm:matrix}. Glazyrin attributes it essentially to Bukh and Cox.
 
 \subsection*{What was known}
 For three vectors in the plane Ehler and Okoudjou~\cite[Corollary~3.7]{EO} found the minimizers for all $p$. The exponent $\log3/\log2$ and the two configurations in Figure~\ref{fig:two} already appear there.
 
 For $m=N-d$ and $1\le m<d$, Glazyrin and Park~\cite{GP} and Park~\cite{Park} proved that repeated bases are optimal for $p\le2\log\frac{2m+1}{2m}/\log\frac{m+1}m$, also for matrices as in Theorem~\ref{thm:matrix} below. This bound for $p$ is $1.16\dots$ for $m=1$ and tends to $1$ as $m\to\infty$.
-For $m=1$ Xu and Xu~\cite{XX} found all minimizers for all $0<p<2$, as conjectured by Chen, Gonzales, Goodman, Kang and Okoudjou~\cite{CGGKO}. In particular Theorem~\ref{thm:main} is due to them in this case. Their proof contains the inequality~\eqref{eq:projection} for projections of rank one, in the form of an inequality for probability vectors, and also the corresponding sharp inequalities for smaller~$q$. New here is the inequality~\eqref{eq:projection} for projections of higher rank, and with it all $m\ge2$. For $m=1$ Xu and Xu have all transitions, while for $m\ge2$ we have only the first one.
+For $m=1$ Xu and Xu~\cite{XX} found all minimizers for all $0<p<2$, as conjectured by Chen, Gonzales, Goodman, Kang and Okoudjou~\cite{CGGKO}. In particular Theorem~\ref{thm:main} is due to them in this case. Their proof contains the inequality~\eqref{eq:projection} for projections of rank one, in the form of an inequality for probability vectors, and also the corresponding sharp inequalities for smaller~$q$. The inequality~\eqref{eq:projection} for projections of higher rank, and with it all $m\ge2$, is due to Eriksson~\cite{Eriksson}. For $m=1$ Xu and Xu have all transitions. For $m\ge2$ Eriksson has further ones when the extremal configurations fit, and we have only the first one.
 
 In the plane, Ben-Av, Chen, Goldberger, Kang and Okoudjou~\cite{BCGKO} proved for all odd $N$ that evenly repeated bases are optimal for $p\le\log3/\log2$. For all $N$ and $p\le1.3$ this was known from~\cite{GP}. For five vectors in dimension three and larger $p$ there is work of Riley and Okoudjou~\cite{RO}, which we know only from its abstract. For all $N$, but only for sufficiently small $p$ depending on $N$ and $d$, the optimality of evenly repeated bases can be deduced from work of Lim and McCann~\cite{LM1,LM}, and the GitHub user mxym~\cite{mxym} proved it for real vectors with an explicit bound for~$p$. For more on the history of the problem we refer to~\cite{P1}.
 
@@ -267,6 +267,7 @@ AI systems (OpenAI Codex and Anthropic Claude) found the proofs, wrote the Lean 
 \bibitem{CC} J. Cahill and P. G. Casazza, Optimal Parseval frames: total coherence and total volume, \emph{Linear Multilinear Algebra} 71 (2023), 2067--2092, \href{https://arxiv.org/abs/1910.01733}{arXiv:1910.01733}.
 \bibitem{CGGKO} X. Chen, V. Gonzales, E. Goodman, S. Kang and K. A. Okoudjou, Universal optimal configurations for the $p$-frame potentials, \emph{Adv. Comput. Math.} 46 (2020), Paper No. 4, \href{https://arxiv.org/abs/1902.03505}{arXiv:1902.03505}.
 \bibitem{EO} M. Ehler and K. A. Okoudjou, Minimization of the probabilistic $p$-frame potential, \emph{J. Statist. Plann. Inference} 142 (2012), 645--659, \href{https://arxiv.org/abs/1101.0140}{arXiv:1101.0140}.
+\bibitem{Eriksson} L. Eriksson, \emph{Repeated bases and the first transition in frame energy}, AIRR working paper ARR-2026-7QCCAGWWGY8PFT5E, version~1, 20 December 2026, \url{https://airr.science/papers/ARR-2026-7QCCAGWWGY8PFT5E/versions/v1/}.
 \bibitem{Glazyrin} A. Glazyrin, Moments of isotropic measures and optimal projective codes, \href{https://arxiv.org/abs/1904.11159v2}{arXiv:1904.11159v2} (2020; first version 2019).
 \bibitem{GP} A. Glazyrin and J. Park, Repeated minimizers of $p$-frame energies, \emph{SIAM J. Discrete Math.} 34 (2020), 2411--2423, \href{https://arxiv.org/abs/1901.06096}{arXiv:1901.06096}.
 \bibitem{LM1} T. Lim and R. J. McCann, On Fejes T\'oth's conjectured maximizer for the sum of angles between lines, \emph{Appl. Math. Optim.} 84 (2021), 3217--3227, \href{https://arxiv.org/abs/2007.08698}{arXiv:2007.08698}.
