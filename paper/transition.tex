@@ -77,7 +77,7 @@ Let $N\ge d\ge1$ and let $x_1,\dots,x_N$ be unit vectors in $\R^d$ or $\C^d$.
 
 Here an equilateral triangle consists of three unit vectors whose inner products are all $-\frac12$. Their sum is zero, and they span a real plane. For $N\le2d$ there are repeated bases, and the bound in (i) is attained. For $N=2d$ all vectors are repeated, and this is optimal for all $p<2$ by a theorem of Ehler and Okoudjou~\cite[Theorem~3.5]{EO}. This is why $N=2d$ is excluded in~(iv). For $N>2d$ the bound still holds, but not with equality.
 
-Park~\cite[Conjecture~III.1]{Park}, and then Glazyrin and Park~\cite[Conjecture~5.1]{GP}, conjectured that for all $N=kd+m$ with $k\ge1$ and $1\le m<d$, an orthonormal basis that is repeated as evenly as possible minimizes the energy exactly up to a certain exponent $p_0(k)$, which does not depend on $d$ and~$m$. Theorem~\ref{thm:main} proves this for $k=1$, with $p_0(1)=\log3/\log2$. For $k\ge2$ the exact exponent is not known. In~\cite{P1} we showed that evenly repeated bases are optimal for $p\le\frac{2k}{k+1}$.
+Park~\cite[Conjecture~III.1]{Park}, and then Glazyrin and Park~\cite[Conjecture~5.1]{GP}, conjectured that for all $N=kd+m$ with $k\ge1$ and $1\le m<d$, an orthonormal basis that is repeated as evenly as possible minimizes the energy exactly up to a certain exponent $p_0(k)$, which does not depend on $d$ and~$m$. Theorem~\ref{thm:main} proves this for $k=1$, with $p_0(1)=\log3/\log2$. For $k\ge2$ the exact exponent is not known. V\'azquez Velasco~\cite{VV} proved that evenly repeated bases are optimal for $p\le\frac{2k}{k+1}$, and that $2-p_0$ has order $\frac1k$. A formal proof of the first statement is in~\cite{P1}, where we did not know~\cite{VV} at first.
 
 \subsection*{Projections}
 Glazyrin and Park study the energy through the kernel of the Gram matrix, an idea of Bukh and Cox~\cite{BC}. We do the same. The projection onto the kernel satisfies the following inequality.
@@ -277,6 +277,7 @@ AI systems (OpenAI Codex and Anthropic Claude) found the proofs, wrote the Lean 
 \bibitem{Park} J. Park, Frame potentials and orthogonal vectors, \href{https://arxiv.org/abs/1902.09443}{arXiv:1902.09443} (2019).
 \bibitem{P1} S. Premkrishna, Repeated orthonormal bases minimize $p$-frame energies, preprint, December 2026. \url{https://github.com/ShrishPremkrishna/frame-energy-orthonormal-bases}.
 \bibitem{RO} D. Riley and K. A. Okoudjou, On the $(5,3)$-Grassmannian and the $p$-frame potentials, in \emph{2025 International Conference on Sampling Theory and Applications (SampTA)}, IEEE, 2025, \href{https://doi.org/10.1109/sampta64769.2025.11133535}{doi:10.1109/sampta64769.2025.11133535}.
+\bibitem{VV} A. V\'azquez Velasco, \emph{Balanced repetitions minimize frame energies}, note r045 of 12 December 2026 in the GitHub repository \emph{aadrianvv/kiwi-math-slopdrop}, \href{https://github.com/aadrianvv/kiwi-math-slopdrop/blob/a0afc4cb6/results/analysis-probability-and-optimization/r045-balanced-repetitions-and-frame-energies/PROOF.md}{commit a0afc4cb6}, \href{https://doi.org/10.5281/zenodo.25137866}{doi:10.5281/zenodo.25137866}.
 \bibitem{XX} Z. Xu and Z. Xu, The minimizers of the $p$-frame potential, \emph{Appl. Comput. Harmon. Anal.} 52 (2021), 366--379, \href{https://arxiv.org/abs/1907.10861}{arXiv:1907.10861}.
 \end{thebibliography}
 \end{document}
